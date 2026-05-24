@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yash Khandelwal — MLOps Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #16161f;
+    --card: #1a1a26;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --accent: #5b8cff;
+    --accent2: #7c5cfc;
+    --accent3: #3ecfb2;
+    --text: #f0f0f8;
+    --text2: #9090a8;
+    --text3: #5a5a70;
+    --tag-bg: rgba(91,140,255,0.1);
+    --tag-color: #8ab4ff;
+    --font-display: 'Syne', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --font-body: 'DM Sans', sans-serif;
+    --r: 12px;
+    --r2: 20px;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 60px;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: var(--font-display); font-size: 15px; font-weight: 700; letter-spacing: 0.02em; color: var(--text); }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { font-size: 13px; color: var(--text2); font-family: var(--font-mono); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 100px 2.5rem 60px; position: relative; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; max-width: 1100px; margin: 0 auto; width: 100%; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--tag-bg); border: 1px solid rgba(91,140,255,0.2); border-radius: 100px; padding: 6px 14px; margin-bottom: 1.5rem; font-family: var(--font-mono); font-size: 12px; color: var(--tag-color); }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent3); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+  .hero-name { font-family: var(--font-display); font-size: clamp(2.8rem, 5vw, 4.2rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; color: var(--text); margin-bottom: 0.3rem; }
+  .hero-role { font-family: var(--font-display); font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 500; color: var(--text2); margin-bottom: 1.5rem; }
+  .hero-role span { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-desc { font-size: 15px; color: var(--text2); line-height: 1.8; margin-bottom: 2rem; max-width: 480px; }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary { padding: 10px 24px; background: var(--accent); color: #fff; border-radius: 8px; font-family: var(--font-display); font-size: 13px; font-weight: 600; transition: transform 0.15s, opacity 0.15s; cursor: pointer; display: inline-block; }
+  .btn-primary:hover { transform: translateY(-1px); opacity: 0.9; }
+  .btn-secondary { padding: 10px 24px; background: transparent; border: 1px solid var(--border2); color: var(--text2); border-radius: 8px; font-family: var(--font-display); font-size: 13px; font-weight: 500; transition: all 0.15s; cursor: pointer; display: inline-block; }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--text); }
+
+  .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; }
+  .tech-orbit { width: 340px; height: 340px; position: relative; margin: 0 auto; }
+  .orbit-ring { position: absolute; border-radius: 50%; border: 1px dashed rgba(91,140,255,0.15); }
+  .orbit-ring-1 { width: 120px; height: 120px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+  .orbit-ring-2 { width: 220px; height: 220px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+  .orbit-ring-3 { width: 320px; height: 320px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+  .orbit-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 18px; font-weight: 800; color: #fff; }
+  .orbit-node { position: absolute; border-radius: 8px; background: var(--card); border: 1px solid var(--border2); padding: 6px 10px; font-family: var(--font-mono); font-size: 10px; color: var(--text2); white-space: nowrap; animation: floatNode 4s ease-in-out infinite; }
+  .orbit-node:nth-child(even) { animation-delay: -2s; }
+  @keyframes floatNode { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  .n1 { top: 2%; left: 50%; transform: translateX(-50%); }
+  .n2 { top: 18%; right: 2%; }
+  .n3 { top: 55%; right: 0%; }
+  .n4 { bottom: 2%; left: 50%; transform: translateX(-50%); }
+  .n5 { top: 55%; left: 0%; }
+  .n6 { top: 18%; left: 4%; }
+  .node-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+
+  section { padding: 80px 2.5rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label { font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .section-title { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 3rem; }
+  .section-title span { background: linear-gradient(90deg, var(--accent), var(--accent3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  .impact { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 50px 2.5rem; }
+  .impact-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .impact-item { text-align: center; }
+  .impact-num { font-family: var(--font-display); font-size: 2.8rem; font-weight: 800; line-height: 1; color: var(--text); margin-bottom: 0.3rem; }
+  .impact-num span { color: var(--accent); }
+  .impact-label { font-size: 12px; color: var(--text2); font-family: var(--font-mono); }
+
+  .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .pillar-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r2); padding: 1.8rem; transition: border-color 0.2s, transform 0.2s; cursor: default; position: relative; overflow: hidden; }
+  .pillar-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 20px 20px 0 0; opacity: 0; transition: opacity 0.2s; }
+  .pillar-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+  .pillar-card:hover::before { opacity: 1; }
+  .pc-1::before { background: linear-gradient(90deg, #5b8cff, #7c5cfc); }
+  .pc-2::before { background: linear-gradient(90deg, #3ecfb2, #5b8cff); }
+  .pc-3::before { background: linear-gradient(90deg, #fc5c7d, #7c5cfc); }
+  .pc-4::before { background: linear-gradient(90deg, #f7c948, #fc5c7d); }
+  .pc-5::before { background: linear-gradient(90deg, #3ecfb2, #f7c948); }
+  .pc-6::before { background: linear-gradient(90deg, #5b8cff, #3ecfb2); }
+  .pillar-icon { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 1rem; }
+  .pillar-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
+  .pillar-desc { font-size: 13px; color: var(--text2); line-height: 1.7; }
+
+  .exp-timeline { position: relative; padding-left: 2rem; }
+  .exp-timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(180deg, var(--accent), transparent); }
+  .exp-item { position: relative; margin-bottom: 3rem; }
+  .exp-dot { position: absolute; left: -2rem; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(91,140,255,0.15); transform: translateX(-4px); }
+  .exp-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
+  .exp-org { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--text); }
+  .exp-role { font-size: 13px; color: var(--accent); font-family: var(--font-mono); margin-bottom: 0.5rem; }
+  .exp-period { font-family: var(--font-mono); font-size: 11px; color: var(--text3); padding: 4px 10px; background: var(--bg3); border: 1px solid var(--border); border-radius: 100px; white-space: nowrap; }
+  .exp-highlights { list-style: none; margin-top: 1rem; }
+  .exp-highlights li { font-size: 13.5px; color: var(--text2); line-height: 1.7; padding: 6px 0 6px 1.2rem; border-bottom: 1px solid var(--border); position: relative; }
+  .exp-highlights li::before { content: '▸'; position: absolute; left: 0; color: var(--accent3); font-size: 10px; top: 9px; }
+  .exp-highlights li:last-child { border-bottom: none; }
+
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .proj-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r2); padding: 1.8rem; transition: border-color 0.2s, transform 0.2s; }
+  .proj-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+  .proj-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem; }
+  .proj-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .proj-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
+  .proj-desc { font-size: 13px; color: var(--text2); line-height: 1.7; margin-bottom: 1.2rem; }
+  .proj-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { font-family: var(--font-mono); font-size: 10px; color: var(--tag-color); background: var(--tag-bg); border: 1px solid rgba(91,140,255,0.15); border-radius: 100px; padding: 3px 9px; }
+
+  .skills-wrapper { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  .skill-group-title { font-family: var(--font-mono); font-size: 11px; color: var(--accent3); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .skill-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-chip { font-family: var(--font-mono); font-size: 12px; color: var(--text2); background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; transition: all 0.15s; cursor: default; }
+  .skill-chip:hover { border-color: var(--accent); color: var(--text); }
+
+  .pub-card { background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 0 var(--r) var(--r) 0; padding: 1.5rem 2rem; margin-bottom: 1.5rem; }
+  .pub-title { font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 0.4rem; }
+  .pub-meta { font-size: 12px; color: var(--text3); font-family: var(--font-mono); }
+  .pub-badge { display: inline-block; margin-top: 0.7rem; font-family: var(--font-mono); font-size: 10px; color: #3ecfb2; background: rgba(62,207,178,0.1); border: 1px solid rgba(62,207,178,0.2); border-radius: 100px; padding: 3px 10px; }
+
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; background: var(--card); border: 1px solid var(--border); border-radius: var(--r); transition: all 0.2s; }
+  .contact-link:hover { border-color: var(--accent); transform: translateX(4px); }
+  .cl-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .cl-label { font-size: 11px; color: var(--text3); font-family: var(--font-mono); }
+  .cl-value { font-size: 13.5px; color: var(--text); font-family: var(--font-mono); }
+  .contact-cta { text-align: center; padding: 3rem; background: linear-gradient(135deg, rgba(91,140,255,0.08), rgba(124,92,252,0.08)); border: 1px solid rgba(91,140,255,0.15); border-radius: var(--r2); }
+  .cta-title { font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; color: var(--text); margin-bottom: 0.8rem; }
+  .cta-desc { font-size: 14px; color: var(--text2); margin-bottom: 1.5rem; }
+
+  footer { padding: 2rem 2.5rem; border-top: 1px solid var(--border); text-align: center; font-family: var(--font-mono); font-size: 11px; color: var(--text3); }
+
+  .bg-pattern { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-image: radial-gradient(circle at 25% 25%, rgba(91,140,255,0.04) 0%, transparent 50%), radial-gradient(circle at 75% 75%, rgba(124,92,252,0.04) 0%, transparent 50%); pointer-events: none; z-index: 0; }
+  .content-wrap { position: relative; z-index: 1; }
+
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s; }
+  .revealed { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 1.2rem; }
+    .nav-links { display: none; }
+    .hero { padding: 80px 1.2rem 40px; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    section { padding: 50px 1.2rem; }
+    .impact-grid { grid-template-columns: repeat(2, 1fr); }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-wrapper { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-pattern"></div>
+<div class="content-wrap">
+
+<nav>
+  <div class="nav-logo">YK<span>.</span></div>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Available for opportunities
+      </div>
+      <h1 class="hero-name">Yash<br>Khandelwal</h1>
+      <p class="hero-role"><span>MLOps Engineer</span> & AI Systems Builder</p>
+      <p class="hero-desc">I build the infrastructure that makes machine learning work in the real world — from clinical ICU pipelines to computer vision systems deployed on GPU clusters.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary">Get in touch</a>
+        <a href="#experience" class="btn-secondary">See my work ↓</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="tech-orbit">
+        <div class="orbit-ring orbit-ring-1"></div>
+        <div class="orbit-ring orbit-ring-2"></div>
+        <div class="orbit-ring orbit-ring-3"></div>
+        <div class="orbit-center">YK</div>
+        <div class="orbit-node n1"><span class="node-dot" style="background:#5b8cff"></span>Kubernetes</div>
+        <div class="orbit-node n2"><span class="node-dot" style="background:#3ecfb2"></span>MLflow</div>
+        <div class="orbit-node n3"><span class="node-dot" style="background:#fc5c7d"></span>YOLOv7</div>
+        <div class="orbit-node n4"><span class="node-dot" style="background:#f7c948"></span>Airflow</div>
+        <div class="orbit-node n5"><span class="node-dot" style="background:#7c5cfc"></span>vLLM</div>
+        <div class="orbit-node n6"><span class="node-dot" style="background:#3ecfb2"></span>Terraform</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="impact">
+  <div class="impact-grid">
+    <div class="impact-item reveal"><div class="impact-num">60<span>%</span></div><div class="impact-label">manual workload reduced</div></div>
+    <div class="impact-item reveal"><div class="impact-num">10<span>+</span></div><div class="impact-label">ML models deployed</div></div>
+    <div class="impact-item reveal"><div class="impact-num">2<span>+</span></div><div class="impact-label">years in clinical AI</div></div>
+    <div class="impact-item reveal"><div class="impact-num">1</div><div class="impact-label">conference publication</div></div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="section-inner">
+    <div class="section-label">capabilities</div>
+    <h2 class="section-title">What I <span>build</span></h2>
+    <div class="pillars-grid">
+      <div class="pillar-card pc-1 reveal">
+        <div class="pillar-icon" style="background:rgba(91,140,255,0.12)">🔧</div>
+        <div class="pillar-title">MLOps & Infrastructure</div>
+        <div class="pillar-desc">End-to-end ML pipelines with Airflow, MLflow, Docker, Kubernetes, and Terraform. Reproducible, versioned, production-ready.</div>
+      </div>
+      <div class="pillar-card pc-2 reveal">
+        <div class="pillar-icon" style="background:rgba(62,207,178,0.12)">👁️</div>
+        <div class="pillar-title">Computer Vision</div>
+        <div class="pillar-desc">Real-time object detection, segmentation, and visual intelligence using YOLOv7 and vision-language models.</div>
+      </div>
+      <div class="pillar-card pc-3 reveal">
+        <div class="pillar-icon" style="background:rgba(252,92,125,0.12)">🧠</div>
+        <div class="pillar-title">LLM Deployment</div>
+        <div class="pillar-desc">Serving large language models at scale with vLLM, FastAPI. RAG systems, structured data extraction, and inference optimization.</div>
+      </div>
+      <div class="pillar-card pc-4 reveal">
+        <div class="pillar-icon" style="background:rgba(247,201,72,0.12)">📊</div>
+        <div class="pillar-title">Time-Series & Clinical ML</div>
+        <div class="pillar-desc">LSTM and Transformer models for sequential clinical data. Validated with AIIMS specialists for real-world deployment.</div>
+      </div>
+      <div class="pillar-card pc-5 reveal">
+        <div class="pillar-icon" style="background:rgba(62,207,178,0.12)">🗣️</div>
+        <div class="pillar-title">Audio & Speech AI</div>
+        <div class="pillar-desc">Real-time audio pipelines using Whisper for speech-to-text transcription in live clinical environments.</div>
+      </div>
+      <div class="pillar-card pc-6 reveal">
+        <div class="pillar-icon" style="background:rgba(91,140,255,0.12)">⚙️</div>
+        <div class="pillar-title">DevOps & CI/CD</div>
+        <div class="pillar-desc">GitHub Actions pipelines, Prometheus & Grafana monitoring, mesh VPN networking, on-prem GPU management.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="section-inner">
+    <div class="section-label">career</div>
+    <h2 class="section-title">Where I've <span>worked</span></h2>
+    <div class="exp-timeline">
+      <div class="exp-item reveal">
+        <div class="exp-dot"></div>
+        <div class="exp-header">
+          <div>
+            <div class="exp-org">Charak Center for Digital Healthcare, IIT Indore</div>
+            <div class="exp-role">Project Assistant & MLOps Engineer</div>
+          </div>
+          <span class="exp-period">Jun 2024 – Present</span>
+        </div>
+        <ul class="exp-highlights">
+          <li>Designed a clinical data platform cutting manual workload by <strong>60%</strong> across PHCs and ICUs</li>
+          <li>Built an IDP system digitizing handwritten medical records using computer vision and OCR for structured data extraction</li>
+          <li>Architected ICU camera pipelines with YOLOv7 detection + Qwen/vLLM for ventilator data extraction</li>
+          <li>Implemented real-time Whisper-based audio transcription to capture clinical instructions in ICU settings</li>
+          <li>Deployed XGBoost, LSTM, Transformer, and LLM models via MLflow + FastAPI with full versioning</li>
+          <li>Orchestrated all ML workflows with Apache Airflow; IaC with Terraform; operated on-prem GPU servers</li>
+          <li>Monitored with Prometheus & Grafana; CI/CD via GitHub Actions; collaborated with AIIMS clinicians</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top: 3rem;" class="reveal">
+      <div class="section-label" style="margin-bottom: 1rem">education</div>
+      <div style="background: var(--card); border: 1px solid var(--border); border-radius: var(--r2); padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <div style="font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 0.2rem;">Shri G.S. Institute of Science & Technology</div>
+          <div style="font-size: 13px; color: var(--text2);">B.Tech in Mechanical Engineering · CGPA 7.01/10</div>
+          <div style="font-size: 12px; color: var(--text3); font-family: var(--font-mono); margin-top: 4px;">Indore, MP</div>
+        </div>
+        <span class="exp-period">Aug 2020 – May 2024</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">personal work</div>
+    <h2 class="section-title">Selected <span>projects</span></h2>
+    <div class="projects-grid">
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <div class="proj-icon" style="background:rgba(62,207,178,0.12)">🧬</div>
+        </div>
+        <div class="proj-title">Alzheimer's Detection via MRI Segmentation</div>
+        <div class="proj-desc">U-Net deep learning model for semantic segmentation of MRI scans detecting Alzheimer's-related brain regions. Full inference pipeline for patient-level clinical predictions.</div>
+        <div class="proj-tags">
+          <span class="tag">U-Net</span><span class="tag">MRI Segmentation</span><span class="tag">Dice / IoU</span><span class="tag">Deep Learning</span>
+        </div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <div class="proj-icon" style="background:rgba(91,140,255,0.12)">📈</div>
+        </div>
+        <div class="proj-title">RAG System for Financial News Intelligence</div>
+        <div class="proj-desc">Real-time financial news ingestion, embedding, and retrieval system. LLM-grounded summaries with hallucination minimization via retrieval constraints and continuous data updates.</div>
+        <div class="proj-tags">
+          <span class="tag">RAG</span><span class="tag">Vector Search</span><span class="tag">LLM</span><span class="tag">Embeddings</span>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 3rem;" class="reveal">
+      <div class="section-label" style="margin-bottom: 1rem">publication</div>
+      <div class="pub-card">
+        <div class="pub-title">A Scalable, Low-Cost Framework for Multilingual Intelligent Document Processing for Continuity of Care</div>
+        <div class="pub-meta">Khandelwal, Yash et al. · LODIsA 2025 Conference</div>
+        <span class="pub-badge">Conference Paper</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="section-inner">
+    <div class="section-label">tools & technologies</div>
+    <h2 class="section-title">My <span>stack</span></h2>
+    <div class="skills-wrapper">
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Machine Learning</div>
+        <div class="skill-chips">
+          <span class="skill-chip">YOLOv7</span><span class="skill-chip">XGBoost</span><span class="skill-chip">LSTM</span><span class="skill-chip">Transformers</span><span class="skill-chip">Whisper</span><span class="skill-chip">U-Net</span><span class="skill-chip">LLMs</span><span class="skill-chip">Computer Vision</span><span class="skill-chip">OCR</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">MLOps & Deployment</div>
+        <div class="skill-chips">
+          <span class="skill-chip">MLflow</span><span class="skill-chip">FastAPI</span><span class="skill-chip">vLLM</span><span class="skill-chip">Docker</span><span class="skill-chip">Kubernetes</span><span class="skill-chip">Airflow</span><span class="skill-chip">GitHub Actions</span><span class="skill-chip">Prometheus</span><span class="skill-chip">Grafana</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Cloud & Infrastructure</div>
+        <div class="skill-chips">
+          <span class="skill-chip">Terraform</span><span class="skill-chip">AWS (EC2/S3/RDS)</span><span class="skill-chip">Azure</span><span class="skill-chip">MinIO</span><span class="skill-chip">Linux</span><span class="skill-chip">GPU Servers</span><span class="skill-chip">Mesh VPN</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Programming & Databases</div>
+        <div class="skill-chips">
+          <span class="skill-chip">Python</span><span class="skill-chip">SQL</span><span class="skill-chip">C++</span><span class="skill-chip">PostgreSQL</span><span class="skill-chip">MongoDB</span><span class="skill-chip">Redis</span><span class="skill-chip">FAISS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">let's connect</div>
+    <h2 class="section-title">Get in <span>touch</span></h2>
+    <div class="contact-grid">
+      <div class="contact-links reveal">
+        <a href="mailto:2001yashkhandelwal@gmail.com" class="contact-link">
+          <div class="cl-icon" style="background:rgba(252,92,125,0.1)">✉️</div>
+          <div><div class="cl-label">email</div><div class="cl-value">2001yashkhandelwal@gmail.com</div></div>
+        </a>
+        <a href="tel:+919575577139" class="contact-link">
+          <div class="cl-icon" style="background:rgba(62,207,178,0.1)">📱</div>
+          <div><div class="cl-label">phone</div><div class="cl-value">+91 9575577139</div></div>
+        </a>
+        <a href="https://www.linkedin.com/in/yash-khandelwal-439975211/" target="_blank" rel="noopener" class="contact-link">
+          <div class="cl-icon" style="background:rgba(91,140,255,0.1)">💼</div>
+          <div><div class="cl-label">linkedin</div><div class="cl-value">yash-khandelwal-439975211</div></div>
+        </a>
+        <div class="contact-link" style="cursor:default">
+          <div class="cl-icon" style="background:rgba(247,201,72,0.1)">📍</div>
+          <div><div class="cl-label">location</div><div class="cl-value">Indore, Madhya Pradesh</div></div>
+        </div>
+      </div>
+      <div class="contact-cta reveal">
+        <div class="cta-title">Open to new roles</div>
+        <div class="cta-desc">Looking for MLOps, ML Engineering, or AI Infrastructure roles where I can build systems that actually matter.</div>
+        <a href="mailto:2001yashkhandelwal@gmail.com" class="btn-primary">Send a message →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>Built with care · Yash Khandelwal · Indore, MP</div>
+</footer>
+
+</div>
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('revealed'), i * 60);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
